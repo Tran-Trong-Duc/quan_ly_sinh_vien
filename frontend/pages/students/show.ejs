@@ -1,0 +1,58 @@
+<div class="page-card p-4 fade-up">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h2 class="section-title mb-2">Chi tiết sinh viên</h2>
+      <p class="mini-muted mb-0">Thông tin hồ sơ và liên kết lớp, khoa.</p>
+    </div>
+    <a href="/students" class="btn btn-light">Quay lại</a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card border-0 shadow-sm p-4 text-center h-100">
+        <img src="<%= student.avatar || '/images/default-avatar.svg' %>" alt="" class="avatar-xl mx-auto mb-3">
+        <h4 class="fw-bold mb-1"><%= student.fullName %></h4>
+        <div class="mini-muted mb-3"><%= student.studentCode %></div>
+        <div class="badge badge-soft rounded-pill px-3 py-2"><%= student.gender === 'male' ? 'Nam' : student.gender === 'female' ? 'Nữ' : 'Khác' %></div>
+      </div>
+    </div>
+    <div class="col-md-8">
+      <div class="card border-0 shadow-sm p-4 h-100">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="mini-muted">Email</div>
+            <div class="fw-semibold"><%= student.email %></div>
+          </div>
+          <div class="col-md-6">
+            <div class="mini-muted">Số điện thoại</div>
+            <div class="fw-semibold"><%= student.phone || '-' %></div>
+          </div>
+          <div class="col-md-6">
+            <div class="mini-muted">Ngày sinh</div>
+            <div class="fw-semibold"><%= student.dateOfBirth ? dayjs(student.dateOfBirth).format('DD/MM/YYYY') : '-' %></div>
+          </div>
+          <div class="col-md-6">
+            <div class="mini-muted">Địa chỉ</div>
+            <div class="fw-semibold"><%= student.address || '-' %></div>
+          </div>
+          <div class="col-md-6">
+            <div class="mini-muted">Khoa</div>
+            <div class="fw-semibold"><%= student.department?.name || '-' %></div>
+          </div>
+          <div class="col-md-6">
+            <div class="mini-muted">Lớp</div>
+            <div class="fw-semibold"><%= student.classRoom?.name || '-' %></div>
+          </div>
+          <div class="col-md-6">
+            <div class="mini-muted">Người tạo</div>
+            <div class="fw-semibold"><%= student.creator?.fullName || '-' %></div>
+          </div>
+          <div class="col-md-6">
+            <div class="mini-muted">Ngày tạo</div>
+            <div class="fw-semibold"><%= dayjs(student.createdAt).format('DD/MM/YYYY HH:mm') %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

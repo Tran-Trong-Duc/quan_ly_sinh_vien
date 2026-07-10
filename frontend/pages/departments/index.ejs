@@ -1,0 +1,51 @@
+<div class="page-card p-4 fade-up">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h2 class="section-title mb-2">Quản lý khoa</h2>
+      <p class="mini-muted mb-0">Thêm, sửa, xóa và tìm kiếm khoa.</p>
+    </div>
+    <a href="/departments/new" class="btn btn-primary"><i class="fa-solid fa-plus me-2"></i>Thêm khoa</a>
+  </div>
+
+  <form method="GET" action="/departments" class="row g-3 align-items-end mb-4">
+    <div class="col-lg-8">
+      <label class="form-label">Tìm kiếm</label>
+      <input type="text" name="search" class="form-control" placeholder="Mã khoa hoặc tên khoa..." value="<%= search || '' %>">
+    </div>
+    <div class="col-lg-4">
+      <button class="btn btn-primary w-100" type="submit"><i class="fa-solid fa-magnifying-glass me-2"></i>Tìm kiếm</button>
+    </div>
+  </form>
+
+  <div class="table-responsive table-wrap">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Mã khoa</th>
+          <th>Tên khoa</th>
+          <th>Số lớp</th>
+          <th class="text-end">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (departments.length) { %>
+          <% departments.forEach((department) => { %>
+            <tr>
+              <td><span class="badge badge-soft rounded-pill"><%= department.code %></span></td>
+              <td><%= department.name %></td>
+              <td><%= department.classes?.length || 0 %></td>
+              <td class="text-end">
+                <a href="/departments/<%= department.id %>/edit" class="btn btn-sm btn-outline-secondary">Sửa</a>
+                <button type="button" class="btn btn-sm btn-outline-danger" data-delete-url="/departments/<%= department.id %>/delete" data-delete-title="khoa" data-delete-name="<%= department.name %>">Xóa</button>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="4"><div class="empty-state">Chưa có khoa nào.</div></td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

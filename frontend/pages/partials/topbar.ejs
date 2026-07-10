@@ -1,0 +1,32 @@
+<header class="topbar">
+  <div class="container-fluid topbar-inner d-flex align-items-center justify-content-between gap-3">
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-light d-lg-none" type="button" data-sidebar-toggle>
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div>
+        <div class="fw-bold"><%= title || 'Dashboard' %></div>
+        <div class="small text-secondary">Quản lý sinh viên hiện đại</div>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <button class="btn btn-light position-relative" type="button" aria-label="Thông báo">
+        <i class="fa-regular fa-bell"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">3</span>
+      </button>
+
+      <div class="dropdown">
+        <button class="btn btn-light dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown" type="button">
+          <img src="<%= user?.avatar || '/images/default-avatar.svg' %>" alt="Avatar" class="avatar-sm">
+          <span class="d-none d-md-inline"><%= user?.fullName || 'Người dùng' %></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="/profile"><i class="fa-solid fa-user me-2"></i>Hồ sơ</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><a class="dropdown-item text-danger" href="/auth/logout"><i class="fa-solid fa-right-from-bracket me-2"></i>Đăng xuất</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,78 @@
+<div class="container">
+  <div class="auth-card row g-0 overflow-hidden fade-up">
+    <div class="col-lg-5 d-none d-lg-block">
+      <div class="auth-hero d-flex flex-column justify-content-between h-100">
+        <div>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="auth-logo-badge">S</div>
+            <div>
+              <div class="fw-bold fs-5">Student Manager</div>
+              <div class="text-white-50">Tạo tài khoản người dùng</div>
+            </div>
+          </div>
+          <div class="auth-copy">
+            <h1 class="display-6 fw-bold mb-3">Bắt đầu nhanh với giao diện quản trị đẹp và hiện đại.</h1>
+            <p class="text-white-50 mb-0">Tài khoản user chỉ xem danh sách sinh viên, tài khoản admin có toàn quyền quản lý hệ thống.</p>
+          </div>
+        </div>
+        <div class="soft-glass p-4">
+          <div class="d-flex align-items-center gap-3">
+            <i class="fa-solid fa-user-lock fs-3"></i>
+            <div>
+              <div class="fw-semibold">Phân quyền rõ ràng</div>
+              <div class="text-white-50 small">Admin và User được tách bạch ngay từ đầu.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="p-4 p-md-5">
+        <div class="mb-4">
+          <h2 class="fw-bold mb-2">Đăng ký</h2>
+          <p class="text-secondary mb-0">Tạo tài khoản mới để sử dụng hệ thống.</p>
+        </div>
+
+        <% if (errorMessage) { %>
+          <div class="alert alert-danger"><%= errorMessage %></div>
+        <% } %>
+
+        <form action="/auth/register" method="POST" data-loading-form class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Họ tên</label>
+            <input type="text" name="fullName" class="form-control" value="<%= form.fullName || '' %>" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" value="<%= form.email || '' %>" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Mật khẩu</label>
+            <div class="input-group">
+              <input type="password" id="registerPassword" name="password" class="form-control" required>
+              <button class="btn btn-outline-secondary" type="button" data-toggle-password="registerPassword">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Xác nhận mật khẩu</label>
+            <div class="input-group">
+              <input type="password" id="registerPasswordConfirm" name="confirmPassword" class="form-control" required>
+              <button class="btn btn-outline-secondary" type="button" data-toggle-password="registerPasswordConfirm">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-12 d-flex align-items-center justify-content-between">
+            <span class="text-secondary">Đã có tài khoản?</span>
+            <a href="/auth/login" class="fw-semibold">Đăng nhập</a>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary w-100 py-3">Tạo tài khoản</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

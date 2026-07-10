@@ -1,0 +1,41 @@
+<aside class="app-sidebar d-flex flex-column">
+  <div class="sidebar-brand d-flex align-items-center gap-3">
+    <div class="logo-badge">S</div>
+    <div>
+      <h1>Student Manager</h1>
+      <div class="small text-white-50">Admin Dashboard</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav flex-grow-1">
+    <a class="nav-link <%= currentPath.startsWith('/dashboard') ? 'active' : '' %>" href="/dashboard">
+      <i class="fa-solid fa-gauge-high"></i>
+      <span>Dashboard</span>
+    </a>
+    <a class="nav-link <%= currentPath.startsWith('/students') ? 'active' : '' %>" href="/students">
+      <i class="fa-solid fa-user-graduate"></i>
+      <span>Sinh viên</span>
+    </a>
+    <% if (user && user.role === 'admin') { %>
+      <a class="nav-link <%= currentPath.startsWith('/departments') ? 'active' : '' %>" href="/departments">
+        <i class="fa-solid fa-building-columns"></i>
+        <span>Khoa</span>
+      </a>
+      <a class="nav-link <%= currentPath.startsWith('/classes') ? 'active' : '' %>" href="/classes">
+        <i class="fa-solid fa-chalkboard-user"></i>
+        <span>Lớp</span>
+      </a>
+    <% } %>
+    <a class="nav-link <%= currentPath.startsWith('/profile') ? 'active' : '' %>" href="/profile">
+      <i class="fa-solid fa-id-card"></i>
+      <span>Hồ sơ</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="d-flex align-items-center justify-content-between">
+      <span><i class="fa-regular fa-circle-question me-2"></i>Hỗ trợ</span>
+      <a class="text-white" href="/auth/logout"><i class="fa-solid fa-right-from-bracket"></i></a>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,47 @@
+<div class="page-card p-4 fade-up">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h2 class="section-title mb-2"><%= title %></h2>
+      <p class="mini-muted mb-0">Điền thông tin lớp học.</p>
+    </div>
+    <a href="/classes" class="btn btn-light">Quay lại</a>
+  </div>
+
+  <% if (errors && errors.length) { %>
+    <div class="alert alert-danger">
+      <ul class="mb-0 ps-3">
+        <% errors.forEach((error) => { %>
+          <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="<%= action %>" method="POST" data-loading-form class="row g-3">
+    <div class="col-md-4">
+      <label class="form-label">Mã lớp</label>
+      <input type="text" name="code" class="form-control" value="<%= classRoom.code || '' %>" required>
+    </div>
+    <div class="col-md-8">
+      <label class="form-label">Tên lớp</label>
+      <input type="text" name="name" class="form-control" value="<%= classRoom.name || '' %>" required>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Khoa</label>
+      <select name="departmentId" class="form-select" required>
+        <option value="">Chọn khoa</option>
+        <% departments.forEach((department) => { %>
+          <option value="<%= department.id %>" <%= String(classRoom.departmentId || '') === String(department.id) ? 'selected' : '' %>><%= department.name %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Niên khóa</label>
+      <input type="text" name="academicYear" class="form-control" placeholder="2025-2029" value="<%= classRoom.academicYear || '' %>">
+    </div>
+    <div class="col-12 d-flex justify-content-end gap-2">
+      <a href="/classes" class="btn btn-light">Hủy</a>
+      <button type="submit" class="btn btn-primary">Lưu lớp</button>
+    </div>
+  </form>
+</div>

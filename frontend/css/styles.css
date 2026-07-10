@@ -1,0 +1,339 @@
+:root {
+  --app-blue: #2563eb;
+  --app-blue-dark: #1d4ed8;
+  --app-surface: #ffffff;
+  --app-bg: #f3f7ff;
+  --app-text: #0f172a;
+  --app-muted: #64748b;
+  --app-border: #e2e8f0;
+  --app-shadow: 0 20px 50px rgba(37, 99, 235, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--app-text);
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.15), transparent 30%),
+    linear-gradient(180deg, #f8fbff 0%, var(--app-bg) 100%);
+}
+
+a {
+  text-decoration: none;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-sidebar {
+  width: 270px;
+  background: linear-gradient(180deg, #0f172a 0%, #132a5e 100%);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  min-height: 100vh;
+  box-shadow: 8px 0 30px rgba(15, 23, 42, 0.2);
+}
+
+.sidebar-brand {
+  padding: 1.25rem 1.25rem 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-brand .logo-badge,
+.auth-logo-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 16px 35px rgba(37, 99, 235, 0.38);
+}
+
+.sidebar-brand h1 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.sidebar-nav {
+  padding: 1rem 0.9rem 1.25rem;
+}
+
+.sidebar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.82);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.35rem;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sidebar-nav .nav-link:hover,
+.sidebar-nav .nav-link.active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(3px);
+}
+
+.sidebar-footer {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(14px);
+  background: rgba(243, 247, 255, 0.82);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.topbar-inner {
+  min-height: 72px;
+}
+
+.main-panel {
+  padding: 1.5rem;
+}
+
+.page-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+  border-radius: 24px;
+  box-shadow: var(--app-shadow);
+}
+
+.stats-card {
+  border-radius: 22px;
+  border: 0;
+  background: linear-gradient(135deg, #fff 0%, #f8fbff 100%);
+  box-shadow: 0 18px 30px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 36px rgba(15, 23, 42, 0.09);
+}
+
+.stats-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(96, 165, 250, 0.22));
+  color: var(--app-blue);
+  font-size: 1.3rem;
+}
+
+.section-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.table-wrap {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+}
+
+.table thead th {
+  background: #eff6ff;
+  color: #1e3a8a;
+  border-bottom: 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.table tbody tr {
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.table tbody tr:hover {
+  background: #f8fbff;
+}
+
+.badge-soft {
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--app-blue-dark);
+}
+
+.form-control,
+.form-select {
+  border-radius: 14px;
+  border-color: #dbe4f0;
+  padding: 0.85rem 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--app-blue);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.1);
+}
+
+.btn {
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--app-blue), var(--app-blue-dark));
+  border: 0;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--app-blue-dark), #1e40af);
+}
+
+.avatar-xl {
+  width: 96px;
+  height: 96px;
+  border-radius: 28px;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 18px 30px rgba(37, 99, 235, 0.18);
+}
+
+.avatar-md {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.avatar-sm {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), transparent 28%),
+    linear-gradient(180deg, #eff6ff 0%, #eaf2ff 100%);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 1080px;
+  overflow: hidden;
+  border-radius: 30px;
+  box-shadow: 0 28px 60px rgba(15, 23, 42, 0.18);
+  background: #fff;
+}
+
+.auth-hero {
+  background: linear-gradient(160deg, #2563eb 0%, #0f172a 100%);
+  color: #fff;
+  min-height: 100%;
+  padding: 2.5rem;
+}
+
+.auth-copy {
+  max-width: 440px;
+}
+
+.soft-glass {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+}
+
+.fade-up {
+  animation: fadeUp 0.5s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.empty-state {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  color: var(--app-muted);
+}
+
+.mini-muted {
+  color: var(--app-muted);
+  font-size: 0.92rem;
+}
+
+.chart-box {
+  min-height: 340px;
+}
+
+.dropdown-menu {
+  border-radius: 16px;
+  border-color: var(--app-border);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+.breadcrumb {
+  margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .app-sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+  }
+
+  body.sidebar-collapsed .app-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .main-panel {
+    padding: 1rem;
+  }
+
+  .auth-hero {
+    padding: 1.75rem;
+  }
+}

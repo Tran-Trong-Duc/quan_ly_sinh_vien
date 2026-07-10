@@ -1,0 +1,68 @@
+<div class="container">
+  <div class="auth-card row g-0 overflow-hidden fade-up">
+    <div class="col-lg-5 d-none d-lg-block">
+      <div class="auth-hero d-flex flex-column justify-content-between h-100">
+        <div>
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div class="auth-logo-badge">S</div>
+            <div>
+              <div class="fw-bold fs-5">Student Manager</div>
+              <div class="text-white-50">Quản lý sinh viên hiện đại</div>
+            </div>
+          </div>
+          <div class="auth-copy">
+            <h1 class="display-6 fw-bold mb-3">Một dashboard gọn gàng cho quản trị sinh viên.</h1>
+            <p class="text-white-50 mb-0">Đăng nhập để xem thống kê, quản lý sinh viên, khoa, lớp và hồ sơ cá nhân trong một hệ thống duy nhất.</p>
+          </div>
+        </div>
+        <div class="soft-glass p-4">
+          <div class="d-flex align-items-center gap-3">
+            <i class="fa-solid fa-shield-halved fs-3"></i>
+            <div>
+              <div class="fw-semibold">JWT + bcrypt</div>
+              <div class="text-white-50 small">Bảo mật, gọn nhẹ và dễ mở rộng.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="p-4 p-md-5">
+        <div class="mb-4">
+          <h2 class="fw-bold mb-2">Đăng nhập</h2>
+          <p class="text-secondary mb-0">Nhập email và mật khẩu để tiếp tục.</p>
+        </div>
+
+        <% if (errorMessage) { %>
+          <div class="alert alert-danger"><%= errorMessage %></div>
+        <% } %>
+
+        <form action="/auth/login" method="POST" data-loading-form class="row g-3">
+          <div class="col-12">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" placeholder="name@example.com" value="<%= form.email || '' %>" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Mật khẩu</label>
+            <div class="input-group">
+              <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Nhập mật khẩu" required>
+              <button class="btn btn-outline-secondary" type="button" data-toggle-password="loginPassword">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+          <div class="col-12 d-flex align-items-center justify-content-between">
+            <label class="form-check-label d-flex align-items-center gap-2">
+              <input type="checkbox" class="form-check-input" name="rememberMe">
+              Ghi nhớ đăng nhập
+            </label>
+            <a href="/auth/register" class="fw-semibold">Tạo tài khoản</a>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary w-100 py-3">Đăng nhập</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

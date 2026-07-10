@@ -1,0 +1,87 @@
+<div class="page-card p-4 fade-up">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+    <div>
+      <h2 class="section-title mb-2"><%= title %></h2>
+      <p class="mini-muted mb-0">Điền đầy đủ thông tin sinh viên.</p>
+    </div>
+    <a href="/students" class="btn btn-light">Quay lại</a>
+  </div>
+
+  <% if (errors && errors.length) { %>
+    <div class="alert alert-danger">
+      <div class="fw-semibold mb-2">Vui lòng kiểm tra lại biểu mẫu:</div>
+      <ul class="mb-0 ps-3">
+        <% errors.forEach((error) => { %>
+          <li><%= error.msg %></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <form action="<%= action %>" method="POST" enctype="multipart/form-data" data-loading-form class="row g-4">
+    <div class="col-lg-3 text-center">
+      <img src="<%= student.avatar || '/images/default-avatar.svg' %>" alt="Avatar" class="avatar-xl mb-3">
+      <input type="file" name="avatar" class="form-control" accept="image/*">
+      <div class="small text-secondary mt-2">Ảnh đại diện tối đa 2MB.</div>
+    </div>
+
+    <div class="col-lg-9">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label">Mã sinh viên</label>
+          <input type="text" name="studentCode" class="form-control" value="<%= student.studentCode || '' %>" required>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Họ tên</label>
+          <input type="text" name="fullName" class="form-control" value="<%= student.fullName || '' %>" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Giới tính</label>
+          <select name="gender" class="form-select" required>
+            <option value="male" <%= student.gender === 'male' ? 'selected' : '' %>>Nam</option>
+            <option value="female" <%= student.gender === 'female' ? 'selected' : '' %>>Nữ</option>
+            <option value="other" <%= student.gender === 'other' ? 'selected' : '' %>>Khác</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Ngày sinh</label>
+          <input type="date" name="dateOfBirth" class="form-control" value="<%= student.dateOfBirth || '' %>">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" value="<%= student.email || '' %>" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Số điện thoại</label>
+          <input type="text" name="phone" class="form-control" value="<%= student.phone || '' %>">
+        </div>
+        <div class="col-md-8">
+          <label class="form-label">Địa chỉ</label>
+          <input type="text" name="address" class="form-control" value="<%= student.address || '' %>">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Khoa</label>
+          <select name="departmentId" class="form-select" required>
+            <option value="">Chọn khoa</option>
+            <% departments.forEach((department) => { %>
+              <option value="<%= department.id %>" <%= String(student.departmentId || '') === String(department.id) ? 'selected' : '' %>><%= department.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Lớp</label>
+          <select name="classId" class="form-select" required>
+            <option value="">Chọn lớp</option>
+            <% classes.forEach((classRoom) => { %>
+              <option value="<%= classRoom.id %>" <%= String(student.classId || '') === String(classRoom.id) ? 'selected' : '' %>><%= classRoom.name %> - <%= classRoom.department?.name || '' %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="col-12 d-flex justify-content-end gap-2">
+          <a href="/students" class="btn btn-light">Hủy</a>
+          <button type="submit" class="btn btn-primary">Lưu thông tin</button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

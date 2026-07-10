@@ -1,0 +1,97 @@
+<div class="row g-4 fade-up">
+  <div class="col-12">
+    <div class="page-card p-4">
+      <div class="d-flex align-items-center justify-content-between gap-3">
+        <div>
+          <h2 class="section-title mb-2">Hồ sơ cá nhân</h2>
+          <p class="mini-muted mb-0">Cập nhật thông tin và đổi mật khẩu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="page-card p-4 h-100">
+      <div class="text-center">
+        <img src="<%= profile.avatar || '/images/default-avatar.svg' %>" class="avatar-xl mb-3" alt="">
+        <h4 class="fw-bold mb-1"><%= profile.fullName %></h4>
+        <div class="mini-muted mb-3"><%= profile.email %></div>
+        <span class="badge badge-soft rounded-pill px-3 py-2 text-uppercase"><%= profile.role %></span>
+      </div>
+      <hr class="my-4">
+      <div class="row g-3">
+        <div class="col-12"><div class="mini-muted">Ngày tạo</div><div class="fw-semibold"><%= dayjs(profile.createdAt).format('DD/MM/YYYY HH:mm') %></div></div>
+        <div class="col-12"><div class="mini-muted">Số điện thoại</div><div class="fw-semibold"><%= profile.phone || '-' %></div></div>
+        <div class="col-12"><div class="mini-muted">Địa chỉ</div><div class="fw-semibold"><%= profile.address || '-' %></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="page-card p-4 mb-4">
+      <h3 class="section-title mb-4">Đổi thông tin</h3>
+      <% if (errors && errors.length) { %>
+        <div class="alert alert-danger">
+          <ul class="mb-0 ps-3">
+            <% errors.forEach((error) => { %><li><%= error.msg %></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form action="/profile" method="POST" enctype="multipart/form-data" data-loading-form class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Họ tên</label>
+          <input type="text" name="fullName" class="form-control" value="<%= profile.fullName || '' %>" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Email</label>
+          <input type="email" name="email" class="form-control" value="<%= profile.email || '' %>" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Số điện thoại</label>
+          <input type="text" name="phone" class="form-control" value="<%= profile.phone || '' %>">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Avatar</label>
+          <input type="file" name="avatar" class="form-control" accept="image/*">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Địa chỉ</label>
+          <input type="text" name="address" class="form-control" value="<%= profile.address || '' %>">
+        </div>
+        <div class="col-12 text-end">
+          <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="page-card p-4">
+      <h3 class="section-title mb-4">Đổi mật khẩu</h3>
+      <% if (passwordErrors && passwordErrors.length) { %>
+        <div class="alert alert-danger">
+          <ul class="mb-0 ps-3">
+            <% passwordErrors.forEach((error) => { %><li><%= error.msg %></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form action="/profile/password" method="POST" data-loading-form class="row g-3">
+        <div class="col-12">
+          <label class="form-label">Mật khẩu hiện tại</label>
+          <input type="password" id="currentPassword" name="currentPassword" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Mật khẩu mới</label>
+          <input type="password" id="newPassword" name="newPassword" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Xác nhận mật khẩu</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" required>
+        </div>
+        <div class="col-12 text-end">
+          <button type="submit" class="btn btn-primary">Đổi mật khẩu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
